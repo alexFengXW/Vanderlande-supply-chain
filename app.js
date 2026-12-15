@@ -423,7 +423,7 @@
     const componentFirms=unique(data.partners.filter(p=>p.evidence_level?.includes('部件级供应')).map(p=>p.name)).length;
     const directSubs=data.partners.filter(p=>p.evidence_level?.startsWith('已授标 · 直接分包')).length;
     const freshPairs=data.partners.filter(p=>['R32','R33','R34','R35','R36','R37','R38'].includes(p.id)).length;
-    if($('pair-line'))$('pair-line').textContent=`项目伙伴与供货关系共 ${pairTotal} 条，其中 ${componentFirms} 家有可量化的部件供货案例、${directSubs} 个包件为已披露的直接分包，${freshPairs} 条为本轮新增。`;
+    if($('pair-line'))$('pair-line').textContent=pairTotal?`项目伙伴与供货关系共 ${pairTotal} 条，其中 ${componentFirms} 家有可量化的部件供货案例、${directSubs} 个包件为已披露的直接分包，${freshPairs} 条为本轮新增。`:'';
     const supplyState={region:'全部',airport:'全部',role:'全部',hq:'全部',relation:'全部',evidence:'全部',q:'',supplyOnly:false,usOnly:true};
     const REGION_MAP=[['美国','北美'],['加拿大','北美'],['墨西哥','北美'],['英国','欧洲'],['德国','欧洲'],['法国','欧洲'],['瑞典','欧洲'],['荷兰','欧洲'],['意大利','欧洲'],['西班牙','欧洲'],['瑞士','欧洲'],['丹麦','欧洲'],['土耳其','中东'],['阿联酋','中东'],['沙特','中东'],['卡塔尔','中东'],['以色列','中东'],['日本','亚太'],['韩国','亚太'],['中国','亚太'],['新加坡','亚太'],['印度','亚太'],['澳大利亚','大洋洲'],['巴西','南美'],['南非','非洲']];
     const regionsOf=r=>{const src=`${r.hq_country||''} ${r.hq||''} ${r.location||''}`;const hit=unique(REGION_MAP.filter(([k])=>src.includes(k)).map(([,v])=>v));return hit.length?hit:['其他'];};
@@ -433,8 +433,13 @@
     // 机场项目确认状态：无机场/集团层面=无项目；证据待核或行业候选=待确认；其余=已确认
     const projectStatus=r=>{
       const pj=(r.project||'').trim();
-      if(!r.airport||r.airport==='—'||!pj||pj==='—'||/集团层面|行业候选|全球\s*·/.test(pj))return {k:'none',t:'无项目'};
-      if(r.evidence_level==='待核实'||r.project_confirmed===false)return {k:'todo',t:'待确认'};
+      const code=(r.airport||'').trim();
+      // 没有机场、项目为集团层面/行业候选/占位=无项目
+      if(!code||code==='—'||!pj||pj==='—'||/集团层面|行业候选|^全球\s*·/.test(pj))return {k:'none',t:'无项目'};
+      // 只有「项目以该机场三字码开头」且证据已核实、来源非示例，才算项目已确认
+      const tied=pj.startsWith(code+' ·');
+      const src=(r.source_url||'');
+      if(r.evidence_level!=='已核实'||!tied||!src||/example\.com/.test(src))return {k:'todo',t:'待确认'};
       return {k:'ok',t:'已确认'};
     };
     function renderSupply(){
