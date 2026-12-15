@@ -58,6 +58,7 @@
   `已授标·直接分包`（紫）、`设备部件供方`（紫）、`报价计划·未核签约`（灰）、`采购角色待核`（灰）、`下级分包·相对方待核`（灰）、`总包/同场/顾问·非供方`（淡灰）。
 - `evidence_level`：`已核实` / `待核实`；未核实不要写成确定关系。
 - `hq` / `hq_country` 是总部所在地，用于地图打点。
+- **钣金 / 金属加工类**：`role` 须写成工序清单（如「激光下料 / 折弯 / 焊接 / 拉丝 / 喷塑」），外协工序写「XX（外协：厂名）」；资质核查结论（缺失项、待补件）写入 `todo`，判定标准见 `fabricator-criteria.md`。本条不新增字段，只约定写法。
 
 ### companies / company_locations / company_metrics（公司网络）
 - companies：`id, name, former_name, parent_note, business, operations, disclosure_note, image_url, image_caption, image_source_url, source_ids, airport_business`
