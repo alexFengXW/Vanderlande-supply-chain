@@ -91,10 +91,10 @@ supplier-map.json     美国地图点位
 assets/               logo、favicon、图片
 scripts/              to_sql / from_sql / add_pin / build_offline / verify_site
 db/                   schema.sql（建表语句；vanderlande.sqlite3 不入库）
-docs/                 交接说明、字段定义、采集规则、钣金资质核查表、页面规格、验收清单
+docs/                 交接说明、字段定义、采集规则、钣金厂筛选标准、页面规格、验收清单
 ```
 
-采集与字段规则见 [`docs/交接说明.md`](docs/交接说明.md)；供应商识别四个方向与钣金加工厂资质门槛见 [`docs/sourcing-rules.md`](docs/sourcing-rules.md)，判据细则见 [`docs/fabricator-criteria.md`](docs/fabricator-criteria.md)。
+采集与字段规则见 [`docs/交接说明.md`](docs/交接说明.md)；供应商识别四个方向与钣金加工厂筛选流程见 [`docs/sourcing-rules.md`](docs/sourcing-rules.md)，判据细则（v2：行业垂直度 + 工序完整度双门槛）见 [`docs/fabricator-criteria.md`](docs/fabricator-criteria.md)。
 
 ## 部署
 
