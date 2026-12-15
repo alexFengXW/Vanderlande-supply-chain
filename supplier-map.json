@@ -209,10 +209,10 @@
    "precision": "city",
    "lat": 47.6062,
    "lon": -122.3321,
-   "img": "",
-   "img_note": "暂无公开实景图",
-   "img_source": "",
-   "img_kind": "",
+   "img": "assets/city/seattle.jpg",
+   "img_note": "西雅图城市实景 · 图源 Wikipedia",
+   "img_source": "https://en.wikipedia.org/wiki/西雅图",
+   "img_kind": "city",
    "kind": "todo"
   },
   {
@@ -227,10 +227,10 @@
    "precision": "city",
    "lat": 42.2834,
    "lon": -71.3498,
-   "img": "",
-   "img_note": "暂无公开实景图",
-   "img_source": "",
-   "img_kind": "",
+   "img": "assets/city/natick.jpg",
+   "img_note": "纳蒂克城市实景 · 图源 Wikipedia",
+   "img_source": "https://en.wikipedia.org/wiki/纳蒂克",
+   "img_kind": "city",
    "kind": "todo"
   },
   {
@@ -245,10 +245,10 @@
    "precision": "city",
    "lat": 42.1307,
    "lon": -71.0414,
-   "img": "",
-   "img_note": "暂无公开实景图",
-   "img_source": "",
-   "img_kind": "",
+   "img": "assets/city/avon.jpg",
+   "img_note": "埃文城市实景 · 图源 Wikipedia",
+   "img_source": "https://en.wikipedia.org/wiki/埃文",
+   "img_kind": "city",
    "kind": "ok"
   },
   {
@@ -266,10 +266,10 @@
    "precision": "city",
    "lat": 40.7128,
    "lon": -74.006,
-   "img": "",
-   "img_note": "暂无公开实景图",
-   "img_source": "",
-   "img_kind": "",
+   "img": "assets/city/newyork.jpg",
+   "img_note": "纽约城市实景 · 图源 Wikipedia",
+   "img_source": "https://en.wikipedia.org/wiki/纽约",
+   "img_kind": "city",
    "kind": "todo"
   },
   {
@@ -289,10 +289,10 @@
    "precision": "city",
    "lat": 41.8781,
    "lon": -87.6298,
-   "img": "",
-   "img_note": "暂无公开实景图",
-   "img_source": "",
-   "img_kind": "",
+   "img": "assets/city/chicago.jpg",
+   "img_note": "芝加哥城市实景 · 图源 Wikipedia",
+   "img_source": "https://en.wikipedia.org/wiki/芝加哥",
+   "img_kind": "city",
    "kind": "todo"
   },
   {
@@ -307,10 +307,10 @@
    "precision": "city",
    "lat": 40.4233,
    "lon": -104.7091,
-   "img": "",
-   "img_note": "暂无公开实景图",
-   "img_source": "",
-   "img_kind": "",
+   "img": "assets/city/greeley.jpg",
+   "img_note": "格里利城市实景 · 图源 Wikipedia",
+   "img_source": "https://en.wikipedia.org/wiki/格里利",
+   "img_kind": "city",
    "kind": "todo"
   },
   {
@@ -325,10 +325,10 @@
    "precision": "city",
    "lat": 37.7749,
    "lon": -122.4194,
-   "img": "",
-   "img_note": "暂无公开实景图",
-   "img_source": "",
-   "img_kind": "",
+   "img": "assets/city/sanfrancisco.jpg",
+   "img_note": "旧金山城市实景 · 图源 Wikipedia",
+   "img_source": "https://en.wikipedia.org/wiki/旧金山",
+   "img_kind": "city",
    "kind": "todo"
   },
   {
@@ -343,10 +343,10 @@
    "precision": "city",
    "lat": 38.9072,
    "lon": -77.0369,
-   "img": "",
-   "img_note": "暂无公开实景图",
-   "img_source": "",
-   "img_kind": "",
+   "img": "assets/city/washington.jpg",
+   "img_note": "华盛顿城市实景 · 图源 Wikipedia",
+   "img_source": "https://en.wikipedia.org/wiki/华盛顿",
+   "img_kind": "city",
    "kind": "todo"
   },
   {
@@ -361,10 +361,10 @@
    "precision": "city",
    "lat": 34.0522,
    "lon": -118.2437,
-   "img": "",
-   "img_note": "暂无公开实景图",
-   "img_source": "",
-   "img_kind": "",
+   "img": "assets/city/losangeles.jpg",
+   "img_note": "洛杉矶城市实景 · 图源 Wikipedia",
+   "img_source": "https://en.wikipedia.org/wiki/洛杉矶",
+   "img_kind": "city",
    "kind": "todo"
   },
   {
@@ -379,10 +379,10 @@
    "precision": "city",
    "lat": 33.9526,
    "lon": -84.5499,
-   "img": "",
-   "img_note": "暂无公开实景图",
-   "img_source": "",
-   "img_kind": "",
+   "img": "assets/city/marietta.jpg",
+   "img_note": "玛丽埃塔城市实景 · 图源 Wikipedia",
+   "img_source": "https://en.wikipedia.org/wiki/玛丽埃塔",
+   "img_kind": "city",
    "kind": "todo"
   },
   {
@@ -397,10 +397,10 @@
    "precision": "city",
    "lat": 33.749,
    "lon": -84.388,
-   "img": "",
-   "img_note": "暂无公开实景图",
-   "img_source": "",
-   "img_kind": "",
+   "img": "assets/city/atlanta.jpg",
+   "img_note": "亚特兰大城市实景 · 图源 Wikipedia",
+   "img_source": "https://en.wikipedia.org/wiki/亚特兰大",
+   "img_kind": "city",
    "kind": "todo"
   }
  ],

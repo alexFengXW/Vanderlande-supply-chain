@@ -541,7 +541,7 @@
           const short=g.city_cn||(g.city||'').split(',')[0];
           lb.textContent=g.names.length>1?short+' '+g.names.length:short;
           grp.append(c,lb);
-          grp.addEventListener('click',()=>{if(suppressClick)return;openVendorCard(g,recs);});
+          grp._card={g,recs};
           grp.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openVendorCard(g,recs);}});
           vp.append(grp);
         });
@@ -588,7 +588,8 @@
         let drag=null;
         cv.addEventListener('pointerdown',e=>{
           if(e.button!==0&&e.pointerType==='mouse')return;
-          drag={sx:e.clientX,sy:e.clientY,ox:view.x,oy:view.y,moved:0,id:e.pointerId};
+          const hit=e.target&&e.target.closest?e.target.closest('.us-pin-g'):null;
+          drag={sx:e.clientX,sy:e.clientY,ox:view.x,oy:view.y,moved:0,id:e.pointerId,hit:hit};
           try{cv.setPointerCapture(e.pointerId);}catch(_){}
           cv.classList.add('is-panning');
         });
@@ -604,9 +605,11 @@
         });
         const endDrag=()=>{
           if(!drag)return;
-          if(drag.moved>4){suppressClick=true;setTimeout(()=>{suppressClick=false;},60);}
-          try{cv.releasePointerCapture(drag.id);}catch(_){}
+          const {moved,hit,id}=drag;
+          try{cv.releasePointerCapture(id);}catch(_){}
           drag=null;cv.classList.remove('is-panning');
+          if(moved>4){suppressClick=true;setTimeout(()=>{suppressClick=false;},60);return;}
+          if(hit&&hit._card)openVendorCard(hit._card.g,hit._card.recs);
         };
         cv.addEventListener('pointerup',endDrag);
         cv.addEventListener('pointercancel',endDrag);
