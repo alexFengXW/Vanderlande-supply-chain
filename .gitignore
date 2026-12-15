@@ -3,3 +3,6 @@ build/
 __pycache__/
 *.pyc
 .DS_Store
+db/*.sqlite3
+db/*.sqlite3-wal
+db/*.sqlite3-shm
