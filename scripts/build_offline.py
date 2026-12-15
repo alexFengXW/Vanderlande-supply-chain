@@ -54,10 +54,17 @@ def main():
         sys.exit("不是站点目录（缺 index.html）：%s" % site)
     out = os.path.abspath(a.out) if a.out else os.path.join(site, "build", "offline")
     if os.path.isdir(out):
-        shutil.rmtree(out)
+        # Windows 下 .git 里的只读文件会导致 rmtree 失败，先去掉只读位
+        def _onerror(func, path, exc):
+            try:
+                os.chmod(path, 0o666)
+                func(path)
+            except Exception:
+                pass
+        shutil.rmtree(out, onerror=_onerror)
     os.makedirs(out)
     for item in os.listdir(site):
-        if item.startswith("_") or item in ("build",) or item.endswith(".zip"):
+        if item.startswith("_") or item in ("build", ".git", "__pycache__") or item.endswith(".zip"):
             continue
         s, d = os.path.join(site, item), os.path.join(out, item)
         shutil.copytree(s, d) if os.path.isdir(s) else shutil.copy2(s, d)

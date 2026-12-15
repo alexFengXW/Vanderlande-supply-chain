@@ -198,7 +198,55 @@
  ],
  "points": [
   {
-   "name": "Turner Construction",
+   "name": "Port of Seattle（西雅图港务局）",
+   "x": 90.9,
+   "y": 41.4,
+   "city": "Seattle, WA",
+   "precision": "city",
+   "lat": 47.6062,
+   "lon": -122.3321,
+   "img": "",
+   "img_note": "暂无公开实景图",
+   "img_source": "",
+   "img_kind": "",
+   "names": [
+    "Port of Seattle（西雅图港务局）"
+   ]
+  },
+  {
+   "name": "Cognex",
+   "x": 936.8,
+   "y": 171.1,
+   "city": "Natick, MA",
+   "precision": "city",
+   "lat": 42.2834,
+   "lon": -71.3498,
+   "img": "",
+   "img_note": "暂无公开实景图",
+   "img_source": "",
+   "img_kind": "",
+   "names": [
+    "Cognex"
+   ]
+  },
+  {
+   "name": "IPC Lydon（Industrial Power Contractors）",
+   "x": 942.9,
+   "y": 173.3,
+   "city": "Avon, MA",
+   "precision": "city",
+   "lat": 42.1307,
+   "lon": -71.0414,
+   "img": "",
+   "img_note": "暂无公开实景图",
+   "img_source": "",
+   "img_kind": "",
+   "names": [
+    "IPC Lydon（Industrial Power Contractors）"
+   ]
+  },
+  {
+   "name": "纽约 · 4 家",
    "x": 900.3,
    "y": 219.0,
    "city": "New York, NY",
@@ -211,11 +259,13 @@
    "img_kind": "",
    "names": [
     "Turner Construction Company",
-    "STV"
+    "STV",
+    "The New Terminal One (NTO) at JFK",
+    "Port Authority of New York and New Jersey"
    ]
   },
   {
-   "name": "Chicago 总包联合体",
+   "name": "芝加哥 · 6 家",
    "x": 657.7,
    "y": 229.9,
    "city": "Chicago, IL",
@@ -231,11 +281,12 @@
     "d'Escoto Inc.",
     "GMA Construction Group",
     "SPAAN Tech, Inc.",
-    "Brown & Momen, Inc."
+    "Brown & Momen, Inc.",
+    "City of Chicago / Chicago Department of Aviation"
    ]
   },
   {
-   "name": "Hensel Phelps",
+   "name": "Hensel Phelps Construction Co.",
    "x": 354.6,
    "y": 264.1,
    "city": "Greeley, CO",
@@ -251,27 +302,85 @@
    ]
   },
   {
-   "name": "Vanderlande 美国",
+   "name": "San Francisco International Airport (SFO)",
+   "x": 25.1,
+   "y": 267.0,
+   "city": "San Francisco, CA",
+   "precision": "city",
+   "lat": 37.7749,
+   "lon": -122.4194,
+   "img": "",
+   "img_note": "暂无公开实景图",
+   "img_source": "",
+   "img_kind": "",
+   "names": [
+    "San Francisco International Airport (SFO)"
+   ]
+  },
+  {
+   "name": "Transportation Security Administration (TSA)",
+   "x": 856.0,
+   "y": 273.1,
+   "city": "Washington, DC",
+   "precision": "city",
+   "lat": 38.9072,
+   "lon": -77.0369,
+   "img": "",
+   "img_note": "暂无公开实景图",
+   "img_source": "",
+   "img_kind": "",
+   "names": [
+    "Transportation Security Administration (TSA)"
+   ]
+  },
+  {
+   "name": "Los Angeles World Airports (LAWA)",
+   "x": 79.6,
+   "y": 373.5,
+   "city": "Los Angeles, CA",
+   "precision": "city",
+   "lat": 34.0522,
+   "lon": -118.2437,
+   "img": "",
+   "img_note": "暂无公开实景图",
+   "img_source": "",
+   "img_kind": "",
+   "names": [
+    "Los Angeles World Airports (LAWA)"
+   ]
+  },
+  {
+   "name": "Vanderlande Industries Inc.（美国实体）",
    "x": 734.4,
    "y": 413.1,
    "city": "Marietta, GA",
    "precision": "city",
-   "lat": 33.9535,
+   "lat": 33.9526,
    "lon": -84.5499,
    "img": "",
    "img_note": "暂无公开实景图",
    "img_source": "",
    "img_kind": "",
    "names": [
-    "Vanderlande Industries Inc."
+    "Vanderlande Industries Inc.（美国实体）"
+   ]
+  },
+  {
+   "name": "Delta Air Lines",
+   "x": 738.1,
+   "y": 417.6,
+   "city": "Atlanta, GA",
+   "precision": "city",
+   "lat": 33.749,
+   "lon": -84.388,
+   "img": "",
+   "img_note": "暂无公开实景图",
+   "img_source": "",
+   "img_kind": "",
+   "names": [
+    "Delta Air Lines"
    ]
   }
  ],
- "unlocated": [
-  "Toyota Industries Corporation (TICO)｜日本刈谷",
-  "Siemens Logistics｜德国慕尼黑",
-  "Vanderlande Industries B.V.｜荷兰费赫尔",
-  "ENGIE Fabricom Airport Solutions｜比利时布鲁塞尔",
-  "Port of Seattle / TSA / LAWA / NTO / PANYNJ / City of Chicago / SFO｜业主与出资方，非供应商"
- ]
+ "unlocated": []
 }

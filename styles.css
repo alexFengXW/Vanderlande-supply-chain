@@ -612,3 +612,17 @@ main a{color:#ef7b10}
 .header nav a.current,.header nav a:hover{color:#1a1a1a;border-bottom-color:#1a1a1a}
 .header .header-link{background:#fff;border-color:#fff;color:#EF7B10;font-weight:750}
 .header .header-link:hover{background:#fff;filter:none;opacity:.88}
+
+/* 机场项目确认状态（2026-12-15） */
+.pj{display:inline-block;font-size:.68rem;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap;border:1px solid}
+.pj-ok{background:#fef2e5;color:#b45309;border-color:#f8dcc0}
+.pj-todo{background:#f5f5f5;color:#6b6b70;border-color:#e3e3e3}
+.pj-none{background:#fafafa;color:#9a9aa2;border-color:#eee}
+
+/* 地图点位：加大 + 常显城市名（2026-12-15） */
+.us-pin-g{cursor:pointer}
+.us-pin-g:focus{outline:none}
+.us-pin-g.pin-ok circle{fill:#ef7b10;stroke:#fff;stroke-width:2;filter:drop-shadow(0 1px 3px rgba(0,0,0,.35))}
+.us-pin-g.pin-todo circle{fill:#6b6b70;stroke:#fff;stroke-width:1.8}
+.us-pin-g:hover circle{fill:#cd5b1c}
+.us-pin-label{font-size:9.5px;font-weight:700;fill:#1a1a1a;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:2.6px;stroke-linejoin:round;pointer-events:none}
