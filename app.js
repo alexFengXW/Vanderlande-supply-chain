@@ -424,7 +424,7 @@
     const directSubs=data.partners.filter(p=>p.evidence_level?.startsWith('已授标 · 直接分包')).length;
     const freshPairs=data.partners.filter(p=>['R32','R33','R34','R35','R36','R37','R38'].includes(p.id)).length;
     if($('pair-line'))$('pair-line').textContent=`项目伙伴与供货关系共 ${pairTotal} 条，其中 ${componentFirms} 家有可量化的部件供货案例、${directSubs} 个包件为已披露的直接分包，${freshPairs} 条为本轮新增。`;
-    const supplyState={region:'全部',airport:'全部',role:'全部',hq:'全部',relation:'全部',evidence:'全部',q:'',supplyOnly:true};
+    const supplyState={region:'全部',airport:'全部',role:'全部',hq:'全部',relation:'全部',evidence:'全部',q:'',supplyOnly:false};
     const REGION_MAP=[['美国','北美'],['加拿大','北美'],['墨西哥','北美'],['英国','欧洲'],['德国','欧洲'],['法国','欧洲'],['瑞典','欧洲'],['荷兰','欧洲'],['意大利','欧洲'],['西班牙','欧洲'],['瑞士','欧洲'],['丹麦','欧洲'],['土耳其','中东'],['阿联酋','中东'],['沙特','中东'],['卡塔尔','中东'],['以色列','中东'],['日本','亚太'],['韩国','亚太'],['中国','亚太'],['新加坡','亚太'],['印度','亚太'],['澳大利亚','大洋洲'],['巴西','南美'],['南非','非洲']];
     const regionsOf=r=>{const src=`${r.hq_country||''} ${r.hq||''} ${r.location||''}`;const hit=unique(REGION_MAP.filter(([k])=>src.includes(k)).map(([,v])=>v));return hit.length?hit:['其他'];};
     const NON_SUPPLY='总包/同场/顾问·非供方';
@@ -439,7 +439,8 @@
       const firm=pool.filter(r=>SUPPLY_GROUPS.includes(r.relation_group)).length;
       $('sc-count').textContent=`显示 ${rows.length} / ${pool.length} 条 · ${unique(rows.map(r=>r.name)).length} 家供应商 · ${supplyState.supplyOnly?`供方口径（确证 ${firm} 条 / 全部 ${all.length} 条）`:`含同场参与方（全部 ${all.length} 条）`}`;
       if($('sc-total')){$('sc-total').textContent=pool.length;$('sc-vendors').textContent=unique(pool.map(r=>r.name)).length;$('sc-airports').textContent=unique(pool.map(r=>r.airport)).length;}
-      if($('sc-summary')){$('sc-summary').textContent=supplyState.supplyOnly?`仅统计与范德兰德有供货或分包关系的主体：确证 ${firm} 条、待核 ${pool.length-firm} 条；另有 ${all.length-pool.length} 条同场设计方/总包/顾问已隐藏，取消勾选「只看供方」即可展开。`:`当前显示全部 ${all.length} 条，其中 ${all.length-pool.length} 条为同场设计方、总包、顾问或竞标对手，不构成范德兰德的供应链。`;}
+      const nonSupply=all.filter(r=>r.relation_group===NON_SUPPLY).length;
+      if($('sc-summary')){$('sc-summary').textContent=supplyState.supplyOnly?`仅统计与范德兰德有供货或分包关系的主体：确证 ${firm} 条、待核 ${pool.length-firm} 条；另有 ${nonSupply} 条同场设计方/总包/顾问已隐藏，取消勾选「只看供方」即可展开。`:`当前显示全部 ${all.length} 条，其中 ${nonSupply} 条为同场设计方、总包、顾问或业主，不构成范德兰德的供应链；已确证的供方记录 ${firm} 条。`;}
       supplyRows = rows;
       const body=$('sc-body');
       body.replaceChildren(...rows.map(r=>{
@@ -481,7 +482,13 @@
         m.states.forEach(s=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',s.d);p.setAttribute('class','us-state');cv.append(p);});
         const links=data.supplier_links||[];
         const groups=new Map();
-        m.points.forEach(pt=>{const k=pt.x+','+pt.y;if(!groups.has(k))groups.set(k,Object.assign({},pt,{names:[]}));groups.get(k).names.push(pt.name);});
+        m.points.forEach(pt=>{
+          const k=pt.x+','+pt.y;
+          if(!groups.has(k))groups.set(k,Object.assign({},pt,{names:[]}));
+          const g=groups.get(k);
+          const list=(Array.isArray(pt.names)&&pt.names.length)?pt.names:[pt.name];
+          list.forEach(n=>{if(n&&!g.names.includes(n))g.names.push(n);});
+        });
         groups.forEach(g=>{
           const recs=links.filter(r=>g.names.includes(r.name));
           const ok=recs.some(r=>r.relation_group==='设备部件供方'||r.relation_group==='已授标·直接分包');
@@ -494,7 +501,8 @@
         });
         host.replaceChildren(cv);
         const note=$('sc-map-note');
-        if(note)note.textContent=`美国境内 ${groups.size} 个定位点、${new Set(m.points.map(p=>p.name)).size} 家供应商；橙色为已核实的设备部件供方或已授标分包，灰色为报价计划、下级分包与角色待核。${(m.unlocated||[]).length?`另有 ${m.unlocated.length} 家总部城市未确认，暂未上图：${m.unlocated.join('、')}。`:''}点开查看逐项目记录与来源。`;
+        const firmCount=new Set(links.filter(r=>r.relation_group==='设备部件供方'||r.relation_group==='已授标·直接分包').map(r=>r.name)).size;
+        if(note)note.textContent=`美国境内 ${groups.size} 个定位点、${new Set(m.points.flatMap(p=>(p.names&&p.names.length)?p.names:[p.name])).size} 家主体；橙色为已核实的设备部件供方或已授标分包（本版 ${firmCount} 家，均不在美国），灰色为总包、联合体、顾问、业主与角色待核方。${(m.unlocated||[]).length?`另有 ${m.unlocated.length} 家总部所在地未纳入美国地图：${m.unlocated.join('、')}。`:''}点开查看逐项目记录与来源。`;
       }).catch(()=>{});
     }
     renderSupplierMap();
@@ -517,8 +525,8 @@
       $('sc-q').addEventListener('input',e=>{supplyState.q=e.target.value;renderSupply();});
       if($('sc-supply-only'))$('sc-supply-only').addEventListener('change',e=>{supplyState.supplyOnly=e.target.checked;renderSupply();});
       $('sc-reset').addEventListener('click',()=>{
-        Object.assign(supplyState,{region:'全部',airport:'全部',role:'全部',hq:'全部',relation:'全部',evidence:'全部',q:'',supplyOnly:true});
-        if($('sc-supply-only'))$('sc-supply-only').checked=true;
+        Object.assign(supplyState,{region:'全部',airport:'全部',role:'全部',hq:'全部',relation:'全部',evidence:'全部',q:'',supplyOnly:false});
+        if($('sc-supply-only'))$('sc-supply-only').checked=false;
         ['sc-region','sc-airport','sc-role','sc-hq','sc-relation','sc-evidence'].forEach(id=>{if($(id))$(id).value='全部';});
         $('sc-q').value='';renderSupply();
       });

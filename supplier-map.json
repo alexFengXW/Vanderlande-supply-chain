@@ -198,44 +198,80 @@
  ],
  "points": [
   {
+   "name": "Turner Construction",
+   "x": 900.3,
+   "y": 219.0,
+   "city": "New York, NY",
+   "precision": "city",
+   "lat": 40.7128,
+   "lon": -74.006,
+   "img": "",
+   "img_note": "暂无公开实景图",
+   "img_source": "",
+   "img_kind": "",
+   "names": [
+    "Turner Construction Company",
+    "STV"
+   ]
+  },
+  {
+   "name": "Chicago 总包联合体",
+   "x": 657.7,
+   "y": 229.9,
+   "city": "Chicago, IL",
+   "precision": "city",
+   "lat": 41.8781,
+   "lon": -87.6298,
+   "img": "",
+   "img_note": "暂无公开实景图",
+   "img_source": "",
+   "img_kind": "",
+   "names": [
+    "F.H. Paschen",
+    "d'Escoto Inc.",
+    "GMA Construction Group",
+    "SPAAN Tech, Inc.",
+    "Brown & Momen, Inc."
+   ]
+  },
+  {
    "name": "Hensel Phelps",
-   "x": 90.9,
-   "y": 41.4,
-   "city": "Seattle, WA",
+   "x": 354.6,
+   "y": 264.1,
+   "city": "Greeley, CO",
    "precision": "city",
-   "lat": 47.6062,
-   "lon": -122.3321,
+   "lat": 40.4233,
+   "lon": -104.7091,
    "img": "",
-   "img_note": "示例点位：建站时替换为该供应商的真实照片",
+   "img_note": "暂无公开实景图",
    "img_source": "",
-   "img_kind": ""
+   "img_kind": "",
+   "names": [
+    "Hensel Phelps Construction Co."
+   ]
   },
   {
-   "name": "VECA Electric & Technologies",
-   "x": 90.9,
-   "y": 41.4,
-   "city": "Seattle, WA",
+   "name": "Vanderlande 美国",
+   "x": 734.4,
+   "y": 413.1,
+   "city": "Marietta, GA",
    "precision": "city",
-   "lat": 47.6062,
-   "lon": -122.3321,
+   "lat": 33.9535,
+   "lon": -84.5499,
    "img": "",
-   "img_note": "示例点位：建站时替换为该供应商的真实照片",
+   "img_note": "暂无公开实景图",
    "img_source": "",
-   "img_kind": ""
-  },
-  {
-   "name": "IPC Lydon",
-   "x": 91.0,
-   "y": 44.6,
-   "city": "Tukwila, WA",
-   "precision": "city",
-   "lat": 47.479,
-   "lon": -122.276,
-   "img": "",
-   "img_note": "示例点位：建站时替换为该供应商的真实照片",
-   "img_source": "",
-   "img_kind": ""
+   "img_kind": "",
+   "names": [
+    "Vanderlande Industries Inc."
+   ]
   }
  ],
- "unlocated": []
+ "unlocated": [
+  "Toyota Industries Corporation (TICO)｜日本刈谷",
+  "Siemens Logistics｜德国慕尼黑",
+  "Vanderlande Industries B.V.｜荷兰费赫尔",
+  "ENGIE Fabricom Airport Solutions｜比利时布鲁塞尔",
+  "Port of Seattle / TSA / LAWA / NTO / PANYNJ / City of Chicago / SFO｜业主与出资方，非供应商"
+ ]
 }
