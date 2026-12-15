@@ -626,3 +626,17 @@ main a{color:#ef7b10}
 .us-pin-g.pin-todo circle{fill:#6b6b70;stroke:#fff;stroke-width:1.8}
 .us-pin-g:hover circle{fill:#cd5b1c}
 .us-pin-label{font-size:9.5px;font-weight:700;fill:#1a1a1a;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:2.6px;stroke-linejoin:round;pointer-events:none}
+
+/* ---------- 地图平移/缩放 ---------- */
+.us-map-shell{position:relative;margin-top:2px}
+.us-map-ctrl{position:absolute;top:8px;right:8px;z-index:5;display:flex;flex-direction:column;gap:4px}
+.us-map-ctrl[hidden]{display:none}
+.us-map-ctrl button{width:30px;height:30px;padding:0;border:1px solid #d8d3cb;border-radius:7px;background:rgba(255,255,255,.94);color:#2b2b2b;font-size:16px;line-height:1;font-weight:600;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.1);transition:background .12s ease,border-color .12s ease,transform .08s ease}
+.us-map-ctrl button:hover:not(:disabled){background:#fff;border-color:#ef7b10;color:#cd5b1c}
+.us-map-ctrl button:active:not(:disabled){transform:scale(.94)}
+.us-map-ctrl button:disabled{opacity:.38;cursor:default;box-shadow:none}
+.us-map-svg{cursor:grab;touch-action:none;user-select:none}
+.us-map-svg.is-panning{cursor:grabbing}
+.us-map-viewport{will-change:transform}
+.us-pin-g{cursor:pointer}
+.us-map-svg.is-panning .us-pin-g{cursor:grabbing}

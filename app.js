@@ -497,9 +497,15 @@
       load().then(m=>{
         if(!m||!m.states)return;
         const NS='http://www.w3.org/2000/svg';
+        const vb=(m.viewBox||'0 0 1000 626').split(/\s+/).map(Number);
+        const VX=vb[0]||0,VY=vb[1]||0,VW=vb[2]||1000,VH=vb[3]||626;
         const cv=document.createElementNS(NS,'svg');
-        cv.setAttribute('viewBox',m.viewBox);cv.setAttribute('class','us-map-svg');cv.setAttribute('role','img');cv.setAttribute('aria-label','美国供应商分布图');
-        m.states.forEach(s=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',s.d);p.setAttribute('class','us-state');cv.append(p);});
+        cv.setAttribute('viewBox',m.viewBox);cv.setAttribute('class','us-map-svg');
+        cv.setAttribute('role','img');
+        cv.setAttribute('aria-label','美国供应商分布图：可拖动平移、滚轮或双击缩放');
+        const vp=document.createElementNS(NS,'g');vp.setAttribute('class','us-map-viewport');
+        cv.append(vp);
+        m.states.forEach(s=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',s.d);p.setAttribute('class','us-state');vp.append(p);});
         const links=data.supplier_links||[];
         const groups=new Map();
         m.points.forEach(pt=>{
@@ -532,14 +538,127 @@
           const short=g.city_cn||(g.city||'').split(',')[0];
           lb.textContent=g.names.length>1?short+' '+g.names.length:short;
           grp.append(c,lb);
-          grp.addEventListener('click',()=>openVendorCard(g,recs));
+          grp.addEventListener('click',()=>{if(suppressClick)return;openVendorCard(g,recs);});
           grp.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openVendorCard(g,recs);}});
-          cv.append(grp);
+          vp.append(grp);
         });
+        /* ---------- 平移 / 缩放 ---------- */
+        const view={x:0,y:0,k:1};
+        const KMIN=1,KMAX=8;
+        const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+        let suppressClick=false;
+        const apply=()=>{
+          vp.setAttribute('transform',`translate(${view.x.toFixed(2)} ${view.y.toFixed(2)}) scale(${view.k.toFixed(4)})`);
+          cv.classList.toggle('is-zoomed',view.k>1.01);
+          if(cv._syncCtrl)cv._syncCtrl();
+        };
+        const clampPan=()=>{
+          const minX=VW*(1-view.k),minY=VH*(1-view.k);
+          view.x=view.k<=1.001?0:clamp(view.x,minX,0);
+          view.y=view.k<=1.001?0:clamp(view.y,minY,0);
+        };
+        const toWorld=evt=>{
+          const pt=cv.createSVGPoint();pt.x=evt.clientX;pt.y=evt.clientY;
+          const mtx=cv.getScreenCTM();
+          if(!mtx)return {x:VW/2,y:VH/2};
+          const q=pt.matrixTransform(mtx.inverse());
+          return {x:q.x,y:q.y};
+        };
+        const zoomAt=(cx,cy,factor)=>{
+          const nk=clamp(view.k*factor,KMIN,KMAX);
+          if(Math.abs(nk-view.k)<1e-4)return;
+          const f=nk/view.k;
+          view.x=cx-(cx-view.x)*f;
+          view.y=cy-(cy-view.y)*f;
+          view.k=nk;clampPan();apply();
+        };
+        const zoomCenter=factor=>{zoomAt(VW/2,VH/2,factor);};
+        const resetView=()=>{view.x=0;view.y=0;view.k=1;apply();};
+        cv.addEventListener('wheel',e=>{
+          e.preventDefault();
+          const p=toWorld(e);
+          zoomAt(p.x,p.y,e.deltaY<0?1.18:1/1.18);
+        },{passive:false});
+        let drag=null;
+        cv.addEventListener('pointerdown',e=>{
+          if(e.button!==0&&e.pointerType==='mouse')return;
+          drag={sx:e.clientX,sy:e.clientY,ox:view.x,oy:view.y,moved:0,id:e.pointerId};
+          try{cv.setPointerCapture(e.pointerId);}catch(_){}
+          cv.classList.add('is-panning');
+        });
+        cv.addEventListener('pointermove',e=>{
+          if(!drag)return;
+          const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
+          drag.moved=Math.max(drag.moved,Math.hypot(dx,dy));
+          if(view.k<=1.001)return;
+          const scale=VW/Math.max(1,cv.clientWidth||VW);
+          view.x=drag.ox+dx*scale;
+          view.y=drag.oy+dy*scale;
+          clampPan();apply();
+        });
+        const endDrag=()=>{
+          if(!drag)return;
+          if(drag.moved>4){suppressClick=true;setTimeout(()=>{suppressClick=false;},60);}
+          try{cv.releasePointerCapture(drag.id);}catch(_){}
+          drag=null;cv.classList.remove('is-panning');
+        };
+        cv.addEventListener('pointerup',endDrag);
+        cv.addEventListener('pointercancel',endDrag);
+        cv.addEventListener('pointerleave',endDrag);
+        cv.addEventListener('dblclick',e=>{e.preventDefault();const p=toWorld(e);zoomAt(p.x,p.y,1.6);});
+        cv.addEventListener('keydown',e=>{
+          const step=40;
+          const map={ArrowLeft:[-step,0],ArrowRight:[step,0],ArrowUp:[0,-step],ArrowDown:[0,step]};
+          if(e.key==='+'||e.key==='='){e.preventDefault();zoomCenter(1.25);}
+          else if(e.key==='-'||e.key==='_'){e.preventDefault();zoomCenter(1/1.25);}
+          else if(e.key==='0'){e.preventDefault();resetView();}
+          else if(map[e.key]){e.preventDefault();view.x+=map[e.key][0];view.y+=map[e.key][1];clampPan();apply();}
+        });
+        /* 触屏双指缩放 */
+        let pinch=null;
+        cv.addEventListener('touchstart',e=>{
+          if(e.touches.length===2){
+            const [a,b]=e.touches;
+            pinch={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),k:view.k};
+          }
+        },{passive:true});
+        cv.addEventListener('touchmove',e=>{
+          if(e.touches.length===2&&pinch){
+            e.preventDefault();
+            const [a,b]=e.touches;
+            const d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
+            const cx=(a.clientX+b.clientX)/2,cy=(a.clientY+b.clientY)/2;
+            const rect=cv.getBoundingClientRect();
+            const p={x:VX+((cx-rect.left)/Math.max(1,rect.width))*VW,y:VY+((cy-rect.top)/Math.max(1,rect.height))*VH};
+            zoomAt(p.x,p.y,(pinch.k*(d/Math.max(1,pinch.d)))/view.k);
+          }
+        },{passive:false});
+        cv.addEventListener('touchend',()=>{pinch=null;});
+        /* 控制条 */
+        const ctrl=$('us-map-ctrl');
+        if(ctrl){
+          ctrl.hidden=false;
+          ctrl.onclick=e=>{
+            const b=e.target.closest('[data-map-act]');if(!b)return;
+            const act=b.getAttribute('data-map-act');
+            if(act==='in')zoomCenter(1.4);
+            else if(act==='out')zoomCenter(1/1.4);
+            else if(act==='reset')resetView();
+          };
+          cv._syncCtrl=()=>{
+            const zin=ctrl.querySelector('[data-map-act="in"]');
+            const zout=ctrl.querySelector('[data-map-act="out"]');
+            const rst=ctrl.querySelector('[data-map-act="reset"]');
+            if(zin)zin.disabled=view.k>=KMAX-1e-3;
+            if(zout)zout.disabled=view.k<=KMIN+1e-3;
+            if(rst)rst.disabled=view.k<=KMIN+1e-3;
+          };
+          cv._syncCtrl();
+        }
         host.replaceChildren(cv);
+        apply();
         const note=$('sc-map-note');
-        const firmCount=new Set(links.filter(r=>r.relation_group==='设备部件供方'||r.relation_group==='已授标·直接分包').map(r=>r.name)).size;
-        if(note)note.textContent=`美国境内 ${groups.size} 个定位点，覆盖 ${new Set(m.points.flatMap(p=>(p.names&&p.names.length)?p.names:[p.name])).size} 家主体（同城合并）；橙色为已核实的供方或已授标分包，灰色为总包、联合体、顾问、业主与角色待核方。${(m.unlocated||[]).length?`另有 ${m.unlocated.length} 家总部城市待定位：${m.unlocated.join('、')}。`:''}点开查看逐项目记录与来源。`;
+        if(note)note.textContent=`美国境内 ${groups.size} 个定位点，覆盖 ${new Set(m.points.flatMap(p=>(p.names&&p.names.length)?p.names:[p.name])).size} 家主体（同城合并）；橙色为已核实的供方或已授标分包，灰色为总包、联合体、顾问、业主与角色待核方。${(m.unlocated||[]).length?`另有 ${m.unlocated.length} 家总部城市待定位：${m.unlocated.join('、')}。`:''}支持拖动平移、滚轮或双指缩放、双击放大；点开查看逐项目记录与来源。`;
       }).catch(()=>{});
     }
     renderSupplierMap();
