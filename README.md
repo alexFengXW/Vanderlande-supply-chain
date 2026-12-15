@@ -2,7 +2,7 @@
 
 面向范德兰德（Vanderlande）机场业务的**供应链情报单页站**：美国供应商分布地图 + 全球供应链明细表。
 
-- 纯静态，无后端、无构建步骤，双击 `index.html` 即可查看
+- 纯静态，无后端、无构建步骤，**双击 `index.html` 即可查看**（数据已内联进 `*.data.js`，`file://` 下不触发 fetch 的 CORS 拦截）
 - 配色取自范德兰德官网：主色 `#EF7B10`、按钮 `#CD5B1C`
 - 每条供应链记录都指回原始来源；缺失信息写「未披露 / 待核实」，不编造
 
@@ -40,10 +40,14 @@
 ## 本地预览
 
 ```bash
-# 方式一：直接双击 index.html（离线包，数据已内联）
-# 方式二：起本地服务（保证 fetch 正常）
+# 方式一（推荐）：直接双击 index.html
+#   数据已内联到 intel.data.js / world.data.js / supplier.data.js，
+#   file:// 协议下无需任何服务器，双击即开。
+# 方式二：起本地服务（删除 *.data.js 后走 fetch 兜底）
 python -m http.server 8080
 ```
+
+> 下载仓库 ZIP 解压后，根目录双击 `index.html` 即可，无需 PyCharm / VS Code / 任何构建工具。
 
 ## 数据更新
 
