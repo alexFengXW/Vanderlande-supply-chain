@@ -453,7 +453,14 @@
       $('sc-count').textContent=`显示 ${rows.length} / ${pool.length} 条 · ${unique(rows.map(r=>r.name)).length} 家供应商 · ${supplyState.supplyOnly?`${supplyState.usOnly?'美国供应商 · ':''}供方口径（确证 ${firm} 条 / ${supplyState.usOnly?'美国':''}全部 ${pool.length} 条）`:`${supplyState.usOnly?'美国供应商 · ':''}含同场参与方（${supplyState.usOnly?'美国':''}全部 ${pool.length} 条）`}`;
       if($('sc-total')){$('sc-total').textContent=pool.length;$('sc-vendors').textContent=unique(pool.map(r=>r.name)).length;$('sc-airports').textContent=unique(pool.map(r=>r.airport)).length;}
       const nonSupply=usPool.filter(r=>r.relation_group===NON_SUPPLY).length;
-      if($('sc-summary')){$('sc-summary').textContent=supplyState.supplyOnly?`仅统计与范德兰德有供货或分包关系的主体：确证 ${firm} 条、待核 ${pool.length-firm} 条；另有 ${nonSupply} 条同场设计方/总包/顾问已隐藏，取消勾选「只看供方」即可展开。`:`${supplyState.usOnly?'当前仅统计总部在美国的主体：':''}显示全部 ${pool.length} 条，其中 ${nonSupply} 条为同场设计方、总包、顾问或业主，不构成范德兰德的供应链；已确证的供方记录 ${firm} 条。`;}
+      if($('sc-summary')){
+    const globalAll=all.filter(r=>r.relation_group!==NON_SUPPLY).length;
+    const usSup=usPool.filter(r=>r.relation_group!==NON_SUPPLY).length;
+    const hidden=supplyState.usOnly?`另有 ${globalAll-usSup} 条全球供方（总部在欧洲/亚洲，服务包括美国在内的全球机场项目）未显示，取消勾选「仅美国供应商」即可查看。`:'';
+    $('sc-summary').textContent=supplyState.supplyOnly
+      ?`仅统计与范德兰德有供货或分包关系的主体：确证 ${firm} 条、待核 ${pool.length-firm} 条；另有 ${nonSupply} 条同场设计方/总包/顾问已隐藏，取消勾选「只看供方」即可展开。${hidden}`
+      :`${supplyState.usOnly?'当前仅统计总部在美国的主体：':''}显示 ${pool.length} 条，其中 ${nonSupply} 条为同场设计方、总包、顾问或业主，不构成范德兰德的供应链；已确证的供方记录 ${firm} 条。${hidden}`;
+  }
       supplyRows = rows;
       const body=$('sc-body');
       body.replaceChildren(...rows.map(r=>{

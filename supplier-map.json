@@ -199,6 +199,9 @@
  "points": [
   {
    "name": "Port of Seattle（西雅图港务局）",
+   "names": [
+    "Port of Seattle（西雅图港务局）"
+   ],
    "x": 90.9,
    "y": 41.4,
    "city": "Seattle, WA",
@@ -210,12 +213,13 @@
    "img_note": "暂无公开实景图",
    "img_source": "",
    "img_kind": "",
-   "names": [
-    "Port of Seattle（西雅图港务局）"
-   ]
+   "kind": "todo"
   },
   {
    "name": "Cognex",
+   "names": [
+    "Cognex"
+   ],
    "x": 936.8,
    "y": 171.1,
    "city": "Natick, MA",
@@ -227,12 +231,13 @@
    "img_note": "暂无公开实景图",
    "img_source": "",
    "img_kind": "",
-   "names": [
-    "Cognex"
-   ]
+   "kind": "todo"
   },
   {
    "name": "IPC Lydon（Industrial Power Contractors）",
+   "names": [
+    "IPC Lydon（Industrial Power Contractors）"
+   ],
    "x": 942.9,
    "y": 173.3,
    "city": "Avon, MA",
@@ -244,12 +249,16 @@
    "img_note": "暂无公开实景图",
    "img_source": "",
    "img_kind": "",
-   "names": [
-    "IPC Lydon（Industrial Power Contractors）"
-   ]
+   "kind": "ok"
   },
   {
    "name": "纽约 · 4 家",
+   "names": [
+    "Turner Construction Company",
+    "STV",
+    "The New Terminal One (NTO) at JFK",
+    "Port Authority of New York and New Jersey"
+   ],
    "x": 900.3,
    "y": 219.0,
    "city": "New York, NY",
@@ -261,15 +270,18 @@
    "img_note": "暂无公开实景图",
    "img_source": "",
    "img_kind": "",
-   "names": [
-    "Turner Construction Company",
-    "STV",
-    "The New Terminal One (NTO) at JFK",
-    "Port Authority of New York and New Jersey"
-   ]
+   "kind": "todo"
   },
   {
    "name": "芝加哥 · 6 家",
+   "names": [
+    "F.H. Paschen",
+    "d'Escoto Inc.",
+    "GMA Construction Group",
+    "SPAAN Tech, Inc.",
+    "Brown & Momen, Inc.",
+    "City of Chicago / Chicago Department of Aviation"
+   ],
    "x": 657.7,
    "y": 229.9,
    "city": "Chicago, IL",
@@ -281,17 +293,13 @@
    "img_note": "暂无公开实景图",
    "img_source": "",
    "img_kind": "",
-   "names": [
-    "F.H. Paschen",
-    "d'Escoto Inc.",
-    "GMA Construction Group",
-    "SPAAN Tech, Inc.",
-    "Brown & Momen, Inc.",
-    "City of Chicago / Chicago Department of Aviation"
-   ]
+   "kind": "todo"
   },
   {
    "name": "Hensel Phelps Construction Co.",
+   "names": [
+    "Hensel Phelps Construction Co."
+   ],
    "x": 354.6,
    "y": 264.1,
    "city": "Greeley, CO",
@@ -303,12 +311,13 @@
    "img_note": "暂无公开实景图",
    "img_source": "",
    "img_kind": "",
-   "names": [
-    "Hensel Phelps Construction Co."
-   ]
+   "kind": "todo"
   },
   {
    "name": "San Francisco International Airport (SFO)",
+   "names": [
+    "San Francisco International Airport (SFO)"
+   ],
    "x": 25.1,
    "y": 267.0,
    "city": "San Francisco, CA",
@@ -320,12 +329,13 @@
    "img_note": "暂无公开实景图",
    "img_source": "",
    "img_kind": "",
-   "names": [
-    "San Francisco International Airport (SFO)"
-   ]
+   "kind": "todo"
   },
   {
    "name": "Transportation Security Administration (TSA)",
+   "names": [
+    "Transportation Security Administration (TSA)"
+   ],
    "x": 856.0,
    "y": 273.1,
    "city": "Washington, DC",
@@ -337,12 +347,13 @@
    "img_note": "暂无公开实景图",
    "img_source": "",
    "img_kind": "",
-   "names": [
-    "Transportation Security Administration (TSA)"
-   ]
+   "kind": "todo"
   },
   {
    "name": "Los Angeles World Airports (LAWA)",
+   "names": [
+    "Los Angeles World Airports (LAWA)"
+   ],
    "x": 79.6,
    "y": 373.5,
    "city": "Los Angeles, CA",
@@ -354,12 +365,13 @@
    "img_note": "暂无公开实景图",
    "img_source": "",
    "img_kind": "",
-   "names": [
-    "Los Angeles World Airports (LAWA)"
-   ]
+   "kind": "todo"
   },
   {
    "name": "Vanderlande Industries Inc.（美国实体）",
+   "names": [
+    "Vanderlande Industries Inc.（美国实体）"
+   ],
    "x": 734.4,
    "y": 413.1,
    "city": "Marietta, GA",
@@ -371,12 +383,13 @@
    "img_note": "暂无公开实景图",
    "img_source": "",
    "img_kind": "",
-   "names": [
-    "Vanderlande Industries Inc.（美国实体）"
-   ]
+   "kind": "todo"
   },
   {
    "name": "Delta Air Lines",
+   "names": [
+    "Delta Air Lines"
+   ],
    "x": 738.1,
    "y": 417.6,
    "city": "Atlanta, GA",
@@ -388,9 +401,7 @@
    "img_note": "暂无公开实景图",
    "img_source": "",
    "img_kind": "",
-   "names": [
-    "Delta Air Lines"
-   ]
+   "kind": "todo"
   }
  ],
  "unlocated": []
