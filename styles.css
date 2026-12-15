@@ -560,7 +560,7 @@ main a{color:#ef7b10}
 .dot-ok{background:#ef7b10}
 .dot-todo{background:#b9b9c0}
 .us-map{position:relative;margin-top:2px}
-.us-map-svg{width:100%;height:auto;display:block;overflow:visible}
+.us-map-svg{width:100%;height:auto;display:block;overflow:hidden}
 .us-state{fill:#f4f4f6;stroke:#dededf;stroke-width:1;stroke-linejoin:round}
 .us-pin{cursor:pointer;transition:r .12s ease,fill .12s ease}
 .pin-ok{fill:#ef7b10;stroke:#fff;stroke-width:1.6}

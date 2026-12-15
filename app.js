@@ -533,7 +533,10 @@
           const lb=document.createElementNS(NS,'text');
           const crowded=placed.some(q=>Math.hypot(q[0]-g.x,q[1]-g.y)<18);
           placed.push([g.x,g.y]);
-          lb.setAttribute('x',g.x+(crowded?14:0));lb.setAttribute('y',g.y+(crowded?4:-15));
+          const nearRight=g.x>VW*0.70, nearLeft=g.x<VW*0.12;
+          lb.setAttribute('x',nearRight?g.x-12:(nearLeft?g.x+12:g.x+(crowded?14:0)));
+          lb.setAttribute('y',g.y+(crowded?4:-15));
+          lb.setAttribute('text-anchor',nearRight?'end':(nearLeft?'start':'middle'));
           lb.setAttribute('class','us-pin-label');
           const short=g.city_cn||(g.city||'').split(',')[0];
           lb.textContent=g.names.length>1?short+' '+g.names.length:short;
@@ -553,9 +556,12 @@
           if(cv._syncCtrl)cv._syncCtrl();
         };
         const clampPan=()=>{
-          const minX=VW*(1-view.k),minY=VH*(1-view.k);
-          view.x=view.k<=1.001?0:clamp(view.x,minX,0);
-          view.y=view.k<=1.001?0:clamp(view.y,minY,0);
+          // 留出 pad 边距，避免引脚标签贴边被裁剪
+          const padX=VW*0.10,padY=VH*0.10;
+          const minX=padX-VW*view.k,maxX=-padX;
+          const minY=padY-VH*view.k,maxY=-padY;
+          view.x=view.k<=1.001?0:clamp(view.x,minX,maxX);
+          view.y=view.k<=1.001?0:clamp(view.y,minY,maxY);
         };
         const toWorld=evt=>{
           const pt=cv.createSVGPoint();pt.x=evt.clientX;pt.y=evt.clientY;
