@@ -9,11 +9,17 @@
 ## 现状
 
 页面与交互已就绪（地图点位、信息卡、关系标签、六维筛选、行内展开、导出 Excel）。
-**本轮已用真实调研结果替换示例数据**：22 条记录 / 19 条来源 / 4 个美国点位，数据截止 2026-12-15。
+**数据截止 2026-12-15**：44 条供应链记录 / 45 条来源 / 9 条关键事实 / 2 个美国点位。
 
-覆盖范围：SEA（BOP3）、ORD（BHS 主体工程 + ElevateT3）、LAX（TBIT ICS / Delta Sky Way）、JFK（New Terminal One）、SFO（RFP 50448）、BRU（20 年框架协议），以及集团与自有实体（TICO、Siemens Logistics、Vanderlande 美国实体）。
+覆盖范围：SEA（BOP3）、ORD（BHS 主体工程 + ElevateT3）、LAX（TBIT ICS / Delta Sky Way）、JFK（New Terminal One）、SFO（RFP 50448）、BRU（20 年框架协议），以及集团与自有实体（TICO、Siemens Logistics、Vanderlande 美国实体、Acworth 自有金属制造基地）。
 
-已知局限：范德兰德未公开完整供方名单，电机、滚筒、扫描器等**部件级供方本版暂缺**；站点默认展示全部主体，勾选「只看供方」后仅剩已核实的分包/部件供方。口径与边界写在 `intel.json` 的 `method` 字段。
+**2026-12-15 本轮新增结论**（钣金加工方向）：
+- 范德兰德**在美国与亚洲大量外协生产**（NTT DATA 官方案例，S039），且新网络战略下**美国本地采购比例将上升**、自有产能聚焦高附加值——这是美国本地钣金厂的结构性机会
+- 其美国 BHS 钣金件主要**自产**于佐治亚州 Acworth 基地（2017 年投产，配金属制造设备与涂装线，满产 80–100 人，S040）
+- 供应商准入基线为《Supplier Quality Manual》+ Zero-Defect + APQP/PPAP（S043）
+- 具体外协厂名单**不公开**（SupplierHub 实测只有通用条款，S045）
+
+已知局限：范德兰德未公开完整供方名单，**美国钣金外协厂的具体厂名仍缺位**；同业竞品 Five Star Airport Alliance（盐湖城，Horsley/G&T/BAE 独家制造商）已入库，但归类为非供方。站点默认展示全部主体，勾选「只看供方」后仅剩 2 条。口径与边界写在 `intel.json` 的 `method` 字段。
 
 ## 平台架构
 
