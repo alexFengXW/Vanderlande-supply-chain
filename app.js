@@ -498,6 +498,7 @@
           list.forEach(n=>{if(n&&!g.names.includes(n))g.names.push(n);});
         });
         const SUPPLY_SET=new Set(['设备部件供方','已授标·直接分包','下级分包·相对方待核']);
+        const placed=[];
         groups.forEach(g=>{
           const recs=links.filter(r=>g.names.includes(r.name));
           const ok=recs.some(r=>SUPPLY_SET.has(r.relation_group)&&r.evidence_level==='已核实');
@@ -512,7 +513,9 @@
           ttl.textContent=g.names.join(' / ')+' · '+g.city;
           c.append(ttl);
           const lb=document.createElementNS(NS,'text');
-          lb.setAttribute('x',g.x);lb.setAttribute('y',g.y-15);
+          const crowded=placed.some(q=>Math.hypot(q[0]-g.x,q[1]-g.y)<18);
+          placed.push([g.x,g.y]);
+          lb.setAttribute('x',g.x+(crowded?14:0));lb.setAttribute('y',g.y+(crowded?4:-15));
           lb.setAttribute('class','us-pin-label');
           const short=g.city_cn||(g.city||'').split(',')[0];
           lb.textContent=g.names.length>1?short+' '+g.names.length:short;

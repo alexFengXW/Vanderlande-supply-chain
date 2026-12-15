@@ -38,6 +38,7 @@ CITY_COORDS = {
 }
 
 SUPPLY_GROUPS = {"已授标·直接分包", "设备部件供方", "下级分包·相对方待核"}
+CITY_CN = {"Avon": "埃文", "Natick": "纳蒂克"}
 
 
 def albers(lon, lat, lat1=29.5, lat2=45.5, lat0=37.5, lon0=-96.0):
@@ -108,7 +109,7 @@ def main():
         points.append({
             "name": b["names"][0] if len(b["names"]) == 1 else "%s · %d 家" % (cn, len(b["names"])),
             "names": b["names"],
-            "x": x, "y": y, "city": b["city"], "city_cn": cn, "precision": "city",
+            "x": x, "y": y, "city": b["city"], "city_cn": CITY_CN.get(cn, cn), "precision": "city",
             "lat": b["lat"], "lon": b["lon"],
             "img": "", "img_note": "暂无公开实景图", "img_source": "", "img_kind": "",
             "kind": "ok" if b["ok"] else "todo",

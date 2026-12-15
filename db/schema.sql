@@ -56,6 +56,7 @@ CREATE TABLE IF NOT EXISTS map_points (
   x          REAL,                          -- viewBox 0 0 1000 626 下的坐标
   y          REAL,
   city       TEXT,
+  city_cn    TEXT,                           -- 中文城市名（地图标签用）
   precision  TEXT,                          -- city / state
   lat        REAL,
   lon        REAL,

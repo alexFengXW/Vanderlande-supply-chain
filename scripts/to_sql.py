@@ -23,7 +23,7 @@ SL_FIELDS = ["id", "name", "role", "summary", "period", "project", "location", "
 SRC_FIELDS = ["id", "url", "title", "publisher", "kind", "category", "country_code",
                "priority", "frequency_days", "active", "access_status", "first_seen",
                "last_checked", "last_change", "note"]
-PT_FIELDS = ["name", "x", "y", "city", "precision", "lat", "lon", "img", "img_note",
+PT_FIELDS = ["name", "x", "y", "city", "city_cn", "precision", "lat", "lon", "img", "img_note",
              "img_source", "img_kind"]
 
 
