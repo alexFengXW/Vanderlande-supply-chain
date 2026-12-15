@@ -517,8 +517,13 @@
         });
         const SUPPLY_SET=new Set(['设备部件供方','已授标·直接分包','下级分包·相对方待核']);
         const placed=[];
+        let skipped=0;
         groups.forEach(g=>{
-          const recs=links.filter(r=>g.names.includes(r.name));
+          // 只统计 Vanderlande 的实际供应方：排除业主、总包、顾问、同场参与方
+          const all=links.filter(r=>g.names.includes(r.name));
+          const recs=all.filter(r=>SUPPLY_SET.has(r.relation_group)||r.relation_group==='报价计划·未核签约');
+          if(!recs.length){skipped++;return;}
+          g._hasSupply=true;
           const ok=recs.some(r=>SUPPLY_SET.has(r.relation_group)&&r.evidence_level==='已核实');
           const grp=document.createElementNS(NS,'g');
           grp.setAttribute('class','us-pin-g '+(ok?'pin-ok':'pin-todo'));
@@ -580,6 +585,21 @@
         };
         const zoomCenter=factor=>{zoomAt(VW/2,VH/2,factor);};
         const resetView=()=>{view.x=0;view.y=0;view.k=1;apply();};
+        /* 供方点位很少时自动放大到其分布范围，避免整张美国地图只有一小簇点 */
+        (function fitSupply(){
+          const pts=[...groups.values()].filter(g=>g._hasSupply);
+          if(pts.length<2)return;
+          const xs=pts.map(p=>p.x), ys=pts.map(p=>p.y);
+          const x0=Math.min.apply(null,xs), x1=Math.max.apply(null,xs);
+          const y0=Math.min.apply(null,ys), y1=Math.max.apply(null,ys);
+          const padX=Math.max(90,VW*0.18), padY=Math.max(90,VH*0.18);
+          const needW=Math.max(150,(x1-x0)+padX*2), needH=Math.max(150,(y1-y0)+padY*2);
+          const k=Math.min(KMAX,Math.min(VW/needW,VH/needH));
+          if(k<=1.15)return;
+          const cx=(x0+x1)/2, cy=(y0+y1)/2;
+          view.k=k; view.x=VW/2-cx*k; view.y=VH/2-cy*k;
+          clampPan(); apply();
+        })();
         cv.addEventListener('wheel',e=>{
           e.preventDefault();
           const p=toWorld(e);
